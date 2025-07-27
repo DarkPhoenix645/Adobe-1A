@@ -33,13 +33,6 @@ RUN pip install --no-cache-dir \
 # as the primary goal here is model caching.
 # RUN python tests/runner.py || true
 
-# --- METRICS: Report final content size ---
-RUN echo "--- Final Content and Model Size ---" && \
-    du -sh /app && \
-    echo "------------------------------------"
-
-RUN ls -la /
-
 # Clean up to reduce final image size
 RUN apt-get purge -y --auto-remove && \
     find . -type d -name '__pycache__' -exec rm -rf {} +
