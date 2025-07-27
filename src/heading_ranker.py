@@ -1,5 +1,4 @@
-from typing import List, Dict
-import numpy as np
+from typing import List, Dict, Tuple
 import re
 
 def extract_possible_heading(text: str) -> str:
@@ -9,17 +8,36 @@ def extract_possible_heading(text: str) -> str:
         return heading
     return text
 
+def _calculate_statistics(data: List[float]) -> Tuple[float, float, float]:
+    if not data:
+        return 0.0, 0.0, 0.0
+
+    max_value = max(data)
+    sum_data = sum(data)
+    count_data = len(data)
+    
+    mean_value = sum_data / count_data
+
+    if count_data > 1:
+        sum_sq_diff = sum([(x - mean_value) ** 2 for x in data])
+        std_dev = (sum_sq_diff / (count_data - 1)) ** 0.5
+    else:
+        std_dev = 0.0
+        
+    return max_value, mean_value, std_dev
+
 def rank_all_headings(lines: List[Dict], debug=False) -> List[Dict]:
     font_sizes = [line["font_size"] for line in lines if line.get("font_size") is not None]
-    unique_sorted = sorted(set(font_sizes), reverse=True)
+    
     if not font_sizes:
         return []
 
-    max_font = max(font_sizes)
-    font_mean = np.mean(font_sizes)
-    font_std = np.std(font_sizes)
+    max_font, font_mean, font_std = _calculate_statistics(font_sizes)
 
-    # TODO: Threshold fix (values), OCR not working properly for complex fonts
+    # unique_sorted is not directly used in the threshold calculations,
+    # but kept for future implementation
+    unique_sorted = sorted(set(font_sizes), reverse=True) 
+
     title_threshold = max_font
     h1_threshold = max_font - 0.5 * font_mean
     h2_threshold = font_mean + 0.2 * font_std

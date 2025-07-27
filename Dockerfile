@@ -7,10 +7,8 @@ ENV CUDA_VISIBLE_DEVICES=""
 
 # Install build tools and Tesseract OCR
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ccache \
     tesseract-ocr \
     tesseract-ocr-eng \
-    tesseract-ocr-chi-sim \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -18,7 +16,7 @@ WORKDIR /app
 # Copy all project files into the working directory
 # This includes source code, models, and configuration files
 # Copy project files including the PaddleOCR Models
-COPY pyproject.toml uv.lock* ./
+# COPY pyproject.toml uv.lock* ./
 COPY src/ src/
 
 # Install all Python dependencies using pip
@@ -27,8 +25,7 @@ COPY src/ src/
 RUN pip install --no-cache-dir \
     pillow==10.1.0 \
     pymupdf==1.23.26 \
-    pytesseract==0.3.10 \
-    numpy>=1.26.4
+    pytesseract==0.3.10 
 
 # Run tests to warm up the PaddleOCR models.
 # This downloads models to /app/ocr-model if they aren't already present.
