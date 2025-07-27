@@ -1,47 +1,60 @@
-FROM python:3.11-slim-bookworm
+# --- Build Stage ---
+# This stage installs all build-time dependencies and Python packages.
+FROM python:3.11-slim-bookworm as builder
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH="/app"
 ENV CUDA_VISIBLE_DEVICES=""
 
-# Install build tools and Tesseract OCR
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    tesseract-ocr \
-    tesseract-ocr-eng \
-    && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
 
-# Copy all project files into the working directory
-# This includes source code, models, and configuration files
-# Copy project files including the PaddleOCR Models
-# COPY pyproject.toml uv.lock* ./
+# Install system dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    tesseract-ocr \
+    tesseract-ocr-eng \
+    # Clean up apt caches immediately after install
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get clean
+
+# Copy the Python source code
 COPY src/ src/
 
-# Install all Python dependencies using pip
-# We use --no-cache-dir to reduce image size
-# The dependencies are taken directly from your pyproject.toml
+# Install all Python dependencies
 RUN pip install --no-cache-dir \
     pillow==10.1.0 \
     pymupdf==1.23.26 \
-    pytesseract==0.3.10 
+    pytesseract==0.3.10
 
-# Run tests to warm up the PaddleOCR models.
-# This downloads models to /app/ocr-model if they aren't already present.
-# We use '|| true' to ensure the build doesn't fail if tests have issues,
-# as the primary goal here is model caching.
-# RUN python tests/runner.py || true
+# --- Runtime Stage ---
+# This stage uses a much smaller base image and copies only the necessary files.
+FROM python:3.11-slim-bookworm as runner
 
-# Clean up to reduce final image size
-RUN apt-get purge -y --auto-remove && \
-    find . -type d -name '__pycache__' -exec rm -rf {} +
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH="/app"
+ENV CUDA_VISIBLE_DEVICES=""
 
-# Create a non-root user for security
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    tesseract-ocr \
+    tesseract-ocr-eng \
+    && rm -rf /var/lib/apt/lists/* \
+    && apt-get clean
+
+# Copy installed Python packages from the builder stage and application source code
+COPY --from=builder /usr/local/lib/python3.11/site-packages/ /usr/local/lib/python3.11/site-packages/
+COPY --from=builder /app/src/ /app/src/
+
+# Remove __pycache__ from source code if not compiled
+RUN find . -type d -name '__pycache__' -exec rm -rf {} +
+
+# Create and switch to a non-root user for security
 RUN useradd -m -s /bin/bash appuser && \
     chown -R appuser:appuser /app
-
-# Switch to the non-root user
 USER appuser
 
 CMD ["python", "src/main.py"]
