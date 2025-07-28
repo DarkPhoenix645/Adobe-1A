@@ -8,7 +8,6 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "pillow" },
-    { name = "psutil" },
     { name = "pymupdf" },
     { name = "pytesseract" },
 ]
@@ -21,7 +20,6 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "pillow", specifier = "==10.1.0" },
-    { name = "psutil", specifier = ">=7.0.0" },
     { name = "pymupdf", specifier = "==1.23.26" },
     { name = "pytesseract", specifier = "==0.3.10" },
 ]

@@ -78,6 +78,11 @@
     },
     {
       "level": "H1",
+      "text": "Street Art in Cours Julien",
+      "page": 3
+    },
+    {
+      "level": "H1",
       "text": "Cultural Highlights",
       "page": 3
     },
@@ -133,7 +138,7 @@
     },
     {
       "level": "H1",
-      "text": "Parc Phoenix : Discover the botanical wonders at Parc Phoenix, a beautiful garden and",
+      "text": "Parc Phoenix",
       "page": 5
     },
     {
@@ -243,6 +248,11 @@
     },
     {
       "level": "H1",
+      "text": "Walking Tour",
+      "page": 8
+    },
+    {
+      "level": "H1",
       "text": "Local Markets",
       "page": 8
     },
@@ -293,7 +303,7 @@
     },
     {
       "level": "H1",
-      "text": "Airbus Factory Tours: Visit the Airbus factory for a fascinating tour of one of the",
+      "text": "Airbus Factory Tours",
       "page": 9
     },
     {
@@ -348,7 +358,7 @@
     },
     {
       "level": "H1",
-      "text": "University Influence: Highlight the vibrant student life and the influence of the",
+      "text": "University Influence",
       "page": 10
     },
     {
@@ -408,7 +418,7 @@
     },
     {
       "level": "H1",
-      "text": "Festivals: Emphasize the blend of French and Catalan cultures in the city's festivals,",
+      "text": "Festivals",
       "page": 11
     },
     {
@@ -458,7 +468,7 @@
     },
     {
       "level": "H1",
-      "text": "Vincent van Gogh: Include a section on Vincent van Gogh's time in Arles and the",
+      "text": "Vincent van Gogh",
       "page": 12
     },
     {
@@ -513,7 +523,7 @@
     },
     {
       "level": "H1",
-      "text": "Reenactments: Provide insights into medieval life in Carcassonne, including",
+      "text": "Reenactments",
       "page": 13
     },
     {

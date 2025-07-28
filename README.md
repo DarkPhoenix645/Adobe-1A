@@ -16,15 +16,15 @@ Team Details:
    - Falls back to **Tesseract OCR** when PDF structure is broken or text extraction fails (e.g., scanned documents).
    - Applies smart **clubbing of adjacent lines/fragments** using spatial heuristics (gap thresholds) to handle broken extractions.
    - Produces **clean, consistent metadata** that forms the basis for reliable heading detection.
-  
-   > *Future Enhancements:* Plan to include richer metadata (e.g., font name, font weight) from PyMuPDF to further improve heading distinction and merging accuracy.
+
+   > _Future Enhancements:_ Plan to include richer metadata (e.g., font name, font weight) from PyMuPDF to further improve heading distinction and merging accuracy.
 
 2. **Heading Ranking System**
 
    - Analyzes text metadata with **20+ heuristics** including:
-     - Font size prominence  
-     - Relative positioning  
-     - Text patterns (using regex)  
+     - Font size prominence
+     - Relative positioning
+     - Text patterns (using regex)
      - Line spacing and horizontal alignment
    - Applies normalization and de-duplication to ensure headings are **consistently ranked and distributed** throughout the document.
 
@@ -65,17 +65,16 @@ docker run --rm -v $(pwd)/input:/app/input -v $(pwd)/output:/app/output --networ
 
 ```bash
 # For Windows
-docker run --rm -v "${PWD}/input:/app/input" -v "${PWD}/output:/app/output" --network none pdf-processor        
+docker run --rm -v "${PWD}/input:/app/input" -v "${PWD}/output:/app/output" --network none pdf-processor
 ```
 
 ## Structure of the Code
+
 ```
 Adobe-1A/
-├── sample_dataset/
-│   ├── outputs/         # JSON files provided as outputs.
-│   ├── pdfs/            # Input PDF files
-│   └── schema/          # Output schema definition
-│       └── output_schema.json
+├── app/
+│   ├── input/         # Input PDF files
+│   └── output/        # JSON files provided as outputs.
 ├── src/
 |   ├── compute_dominant_gaps.py
 │   ├── heading_extractor.py
@@ -87,7 +86,7 @@ Adobe-1A/
 │   └── main.py
 ├── Dockerfile
 ├── pyproject.toml
-├── uv.lock     
+├── uv.lock
 └── README.md
 ```
 
@@ -115,12 +114,12 @@ uv run poe start
 
 ## Key Features
 
-   1. Robust Detection: Handles various PDF layouts and formatting styles
-   2. Fast Processing: Well under 10-second constraint for 50-page documents
-   3. Hierarchical Classification: Proper H1/H2/H3 level assignment
-   4. Error Handling: Graceful handling of malformed PDFs
-   5. Offline Operation: No network dependencies
-   6. Docker Support: Containerized for consistent environments
+1.  Robust Detection: Handles various PDF layouts and formatting styles
+2.  Fast Processing: Well under 10-second constraint for 50-page documents
+3.  Hierarchical Classification: Proper H1/H2/H3 level assignment
+4.  Error Handling: Graceful handling of malformed PDFs
+5.  Offline Operation: No network dependencies
+6.  Docker Support: Containerized for consistent environments
 
 Output Format (schema listed under `sample_dataset/schema/output_schema.json`)
 

@@ -1,6 +1,6 @@
 # --- Build Stage ---
 # This stage installs all build-time dependencies and Python packages.
-FROM python:3.11-slim-bookworm as builder
+FROM python:3.11-slim-bookworm AS builder
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV PYTHONUNBUFFERED=1
@@ -29,7 +29,7 @@ RUN pip install --no-cache-dir \
 
 # --- Runtime Stage ---
 # This stage uses a much smaller base image and copies only the necessary files.
-FROM python:3.11-slim-bookworm as runner
+FROM python:3.11-slim-bookworm AS runner
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH="/app"
