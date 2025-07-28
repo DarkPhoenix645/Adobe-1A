@@ -11,8 +11,6 @@ list/
 
 # Python cache (will be recreated)
 __pycache__/
-_pycahe_/
-
 *.pyc
 *.pyo
 *.pyd
@@ -54,7 +52,9 @@ temp/
 # Documentation
 docs/
 *.md
-!README.md
+README.md
 
 # Output directory (will be mounted)
+sample_dataset/
+input/
 output/
