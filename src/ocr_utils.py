@@ -22,8 +22,8 @@ def is_broken_text(text: str, debug=False):
 
 def render_page_to_image(page):
     pix = page.get_pixmap(dpi=150)
-    img_bytes = pix.tobytes("png")
-    return Image.open(io.BytesIO(img_bytes))
+    mode = "RGB" if pix.alpha == 0 else "RGBA"
+    return Image.frombytes(mode, [pix.width, pix.height], pix.samples)
 
 def perform_ocr_data(image: Image.Image, page_num: int = 1):
     import pytesseract
