@@ -40,6 +40,7 @@ Multi-layered approach for robust title detection:
 ### Performance Optimizations
 
 - Efficient text extraction with PyMuPDF
+- OCR with Tesseract for complex fonts
 - Single-pass processing for large documents
 - Optimized data structures for fast lookups
 - Memory-efficient handling of large PDFs
@@ -48,6 +49,7 @@ Multi-layered approach for robust title detection:
 ## Models and Libraries Used
 
 - **PyMuPDF (1.23.14)**: Core PDF processing library
+- **TesseractOCR with pytesseract (0.3.10)**: OCR Library and API
 - **Python Standard Library**: json, re, time, statistics, pathlib, collections
 - **No external AI models**: Completely rule-based approach for reliability
 
@@ -84,9 +86,8 @@ uv run poe start
 
 Test PDF: `/sample_dataset/pdfs/document.pdf`
 Number of Pages: 65
-Processing Time:
-Memory Usage:
-Accuracy:
+Processing Time: 9.93s
+Memory Usage: 232.86MB
 
 ## Key Features
 
