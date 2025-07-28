@@ -12,36 +12,34 @@ PRIMARY_OUTPUT_DIR = "/app/output"
 FALLBACK_OUTPUT_DIR = "/app/sample_dataset/outputs"
 
 
-def get_input_dir():
+def get_dirs_to_use():
     """
-    Determines the correct input directory to use.
-    It prioritizes PRIMARY_INPUT_DIR if it exists and contains PDF files,
-    otherwise, it falls back to FALLBACK_INPUT_DIR.
+    Determines the correct input and output directories to use.
+    It prioritizes primary directories. If primary input is used, primary output
+    is also prioritized. If fallback input is used, fallback output is also used,
+    ensuring primary and fallback directories are never combined.
     """
+    use_primary_set = False
+
     if os.path.isdir(PRIMARY_INPUT_DIR):
         pdf_files_in_primary = [
             f for f in os.listdir(PRIMARY_INPUT_DIR) if f.lower().endswith(".pdf")
         ]
         if pdf_files_in_primary:
-            print(f"Using primary input directory: {PRIMARY_INPUT_DIR}")
-            return PRIMARY_INPUT_DIR
-    print(f"Falling back to sample dataset directory for input: {FALLBACK_INPUT_DIR}")
-    return FALLBACK_INPUT_DIR
+            use_primary_set = True
 
-
-def get_output_dir():
-    """
-    Determines the correct output directory to use.
-    It prioritizes PRIMARY_OUTPUT_DIR if it exists,
-    otherwise, it falls back to FALLBACK_OUTPUT_DIR.
-    """
-    if os.path.isdir(PRIMARY_OUTPUT_DIR):
+    if use_primary_set:
+        print(f"Using primary input directory: {PRIMARY_INPUT_DIR}")
         print(f"Using primary output directory: {PRIMARY_OUTPUT_DIR}")
-        return PRIMARY_OUTPUT_DIR
-    print(
-        f"Falling back to sample dataset directory for output: {FALLBACK_OUTPUT_DIR}"
-    )
-    return FALLBACK_OUTPUT_DIR
+        return PRIMARY_INPUT_DIR, PRIMARY_OUTPUT_DIR
+    else:
+        print(
+            f"Falling back to sample dataset directory for input: {FALLBACK_INPUT_DIR}"
+        )
+        print(
+            f"Falling back to sample dataset directory for output: {FALLBACK_OUTPUT_DIR}"
+        )
+        return FALLBACK_INPUT_DIR, FALLBACK_OUTPUT_DIR
 
 
 def process_all_pdfs():
@@ -49,8 +47,7 @@ def process_all_pdfs():
     Processes all PDF files found in the determined input directory
     and saves the output to the determined output directory.
     """
-    input_dir_to_use = get_input_dir()
-    output_dir_to_use = get_output_dir()
+    input_dir_to_use, output_dir_to_use = get_dirs_to_use()
 
     # Ensure the output directory exists
     os.makedirs(output_dir_to_use, exist_ok=True)
@@ -83,6 +80,7 @@ def process_all_pdfs():
 
         except Exception as e:
             print(f"[!] Failed to process {pdf_file}: {e}")
+
 
 if __name__ == "__main__":
     process_all_pdfs()
