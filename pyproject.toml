@@ -16,7 +16,6 @@ dev = [
     "poethepoet>=0.36.0",
 ]
 
-
 [tool.poe.tasks]
 setup = [
     { shell = "echo '🚀 Setting up Adobe-1A project...'" },
@@ -29,7 +28,7 @@ install = [
     { shell = "uv sync --group dev" }, 
 ]
 
-start = { shell = "uv run src/model.py" }
+start = { shell = "uv run src/main.py" }
 
 # Utility tasks
 clean = [
