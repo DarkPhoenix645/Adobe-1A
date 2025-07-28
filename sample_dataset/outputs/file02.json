@@ -1,0 +1,175 @@
+{
+  "title": "Overview",
+  "outline": [
+    {
+      "level": "H1",
+      "text": "Foundation Level Extensions",
+      "page": 1
+    },
+    {
+      "level": "H2",
+      "text": "Revision History",
+      "page": 3
+    },
+    {
+      "level": "H2",
+      "text": "Table of Contents",
+      "page": 4
+    },
+    {
+      "level": "H2",
+      "text": "Acknowledgements",
+      "page": 5
+    },
+    {
+      "level": "H2",
+      "text": "1. Introduction to the Foundation Level Extensions",
+      "page": 6
+    },
+    {
+      "level": "H3",
+      "text": "The following Foundation Level Extension syllabus has been released:",
+      "page": 6
+    },
+    {
+      "level": "H2",
+      "text": "2. Introduction to Foundation Level Agile Tester Extension",
+      "page": 7
+    },
+    {
+      "level": "H2",
+      "text": "2.1 Intended Audience",
+      "page": 7
+    },
+    {
+      "level": "H2",
+      "text": "2.2 Career Paths for Testers",
+      "page": 7
+    },
+    {
+      "level": "H2",
+      "text": "2.3 Learning Objectives",
+      "page": 7
+    },
+    {
+      "level": "H2",
+      "text": "2.4 Entry Requirements",
+      "page": 8
+    },
+    {
+      "level": "H2",
+      "text": "2.5 Structure and Course Duration",
+      "page": 8
+    },
+    {
+      "level": "H3",
+      "text": "The syllabi must be taught in the following minimum number of days:",
+      "page": 8
+    },
+    {
+      "level": "H2",
+      "text": "2.6 Keeping It Current",
+      "page": 9
+    },
+    {
+      "level": "H2",
+      "text": "3. Overview of the Foundation Level Extension – Agile Tester",
+      "page": 10
+    },
+    {
+      "level": "H2",
+      "text": "Syllabus",
+      "page": 10
+    },
+    {
+      "level": "H2",
+      "text": "3.1 Business Outcomes",
+      "page": 10
+    },
+    {
+      "level": "H3",
+      "text": "An Agile Tester can…",
+      "page": 10
+    },
+    {
+      "level": "H3",
+      "text": "AFM2 Adapt existing testing experience and knowledge to Agile values and principles.",
+      "page": 10
+    },
+    {
+      "level": "H3",
+      "text": "AFM3 Support the Agile team in planning test-related activities.",
+      "page": 10
+    },
+    {
+      "level": "H3",
+      "text": "AFM4 Apply relevant methods and techniques for testing in an Agile project.",
+      "page": 10
+    },
+    {
+      "level": "H3",
+      "text": "AFM5 Assist the Agile team in test automation activities.",
+      "page": 10
+    },
+    {
+      "level": "H3",
+      "text": "AFM6 Assist business stakeholders in defining understandable and testable user stories,",
+      "page": 10
+    },
+    {
+      "level": "H3",
+      "text": "AFM7 Work and share information with other team members using effective communication",
+      "page": 10
+    },
+    {
+      "level": "H2",
+      "text": "3.2 Content",
+      "page": 10
+    },
+    {
+      "level": "H3",
+      "text": "Chapter 1: Agile Software Development",
+      "page": 10
+    },
+    {
+      "level": "H3",
+      "text": "Chapter 2: Fundamental Agile Testing Principles, Practices, and Processes",
+      "page": 11
+    },
+    {
+      "level": "H3",
+      "text": "Agile projects.",
+      "page": 11
+    },
+    {
+      "level": "H3",
+      "text": "Chapter 3: Agile Testing Methods, Techniques, and Tools",
+      "page": 11
+    },
+    {
+      "level": "H2",
+      "text": "4. References",
+      "page": 12
+    },
+    {
+      "level": "H2",
+      "text": "4.1 Trademarks",
+      "page": 12
+    },
+    {
+      "level": "H3",
+      "text": "The following registered trademarks and service marks are used in this document:",
+      "page": 12
+    },
+    {
+      "level": "H2",
+      "text": "4.2 Documents and Web Sites",
+      "page": 12
+    },
+    {
+      "level": "H3",
+      "text": "Identifier Reference",
+      "page": 12
+    }
+  ]
+}

@@ -40,9 +40,9 @@ clean = [
 ]
 
 clean-io = [
-    { shell = "echo '🧹 Cleaning up test I/O directories (input/, output/)...'" },
-    { shell = "rm -rf input/*" },
-    { shell = "rm -rf output/*" }
+    { shell = "echo '🧹 Cleaning up test I/O directories (/sample_dataset/pdfs/*, /sample_dataset/outputs/*)...'" },
+    { shell = "rm -rf sample_dataset/pdfs/*" },
+    { shell = "rm -rf sample_dataset/outputs/*" }
 ]
 
 clean-venv = { shell = "rm -rf .venv" }
@@ -54,8 +54,19 @@ clean-all = [
 ]
 
 # Docker specific tasksc
-build-docker = { shell = "docker build --platform linux/amd64 -t adobe-1a:prod ." }
-timed-build-docker = { shell = "time docker build --platform linux/amd64 -t adobe-1a:prod ." }
+build-docker = { shell = "docker build --platform linux/amd64 -t pdf-processor ." }
+timed-build-docker = { shell = "time docker build --platform linux/amd64 -t pdf-processor ." }
+
+test-runner = { shell = """
+	docker run --rm \
+	  --platform linux/amd64 \
+	  -v $(pwd)/sample_dataset/pdfs:/app/sample_dataset/pdfs:ro \
+	  -v $(pwd)/sample_dataset/outputs:/app/sample_dataset/outputs \
+	  --network none \
+	  --memory=16g \
+	  --cpus=8 \
+	  pdf-processor
+    """ }
 
 prod-runner = { shell = """
 	docker run --rm \
@@ -65,5 +76,5 @@ prod-runner = { shell = """
 	  --network none \
 	  --memory=16g \
 	  --cpus=8 \
-	  adobe-1a:prod 
+	  pdf-processor
     """ }

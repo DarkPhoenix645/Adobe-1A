@@ -1,0 +1,40 @@
+{
+  "title": "AComprehensive Analysis of",
+  "outline": [
+    {
+      "level": "H1",
+      "text": "Document Structures",
+      "page": 1
+    },
+    {
+      "level": "H1",
+      "text": "1. Introduction to Document Parsing",
+      "page": 1
+    },
+    {
+      "level": "H3",
+      "text": "1.1. The Challenge of PDFs",
+      "page": 1
+    },
+    {
+      "level": "H3",
+      "text": "1.1.1. Font and Layout Heuristics",
+      "page": 1
+    },
+    {
+      "level": "H3",
+      "text": "1.1.2. Rule-Based Systems",
+      "page": 1
+    },
+    {
+      "level": "H1",
+      "text": "2. Methodologies for Extraction",
+      "page": 1
+    },
+    {
+      "level": "H3",
+      "text": "2.1. Statistical Approaches",
+      "page": 1
+    }
+  ]
+}

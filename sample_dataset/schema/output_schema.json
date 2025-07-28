@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "The overall title or main heading of the document's outline."
+    },
+    "outline": {
+      "type": "array",
+      "description": "An array of heading objects representing the hierarchical structure of the document. This array can be empty if no headings are found.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "description": "The heading level, typically 'H1', 'H2', 'H3', etc., indicating its hierarchy."
+          },
+          "text": {
+            "type": "string",
+            "description": "The actual text content of the heading."
+          },
+          "page": {
+            "type": "integer",
+            "description": "The page number where this heading is located in the document."
+          }
+        },
+        "required": ["level", "text", "page"]
+      }
+    }
+  },
+  "required": ["title", "outline"]
+}
