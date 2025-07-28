@@ -10,48 +10,43 @@ Team Details:
 
 ## Approach
 
-### Modular Heading Detection
-
-The system uses a modular approach for accurate heading detection:
-
 1. **Text Extraction**
 
-   - Extracts text with positional metadata
-   - Processes PDF documents efficiently
+   - Uses **PyMuPDF** to extract text along with positional metadata (`text`, `x`, `y`, `font_size`).
+   - Falls back to **Tesseract OCR** when PDF structure is broken or text extraction fails (e.g., scanned documents).
+   - Applies smart **clubbing of adjacent lines/fragments** using spatial heuristics (gap thresholds) to handle broken extractions.
+   - Produces **clean, consistent metadata** that forms the basis for reliable heading detection.
+  
+   > *Future Enhancements:* Plan to include richer metadata (e.g., font name, font weight) from PyMuPDF to further improve heading distinction and merging accuracy.
 
-2. **Font Analysis**
+2. **Heading Ranking System**
 
-   - Analyzes font sizes and styles
-   - Detects bold and italic text
+   - Analyzes text metadata with **20+ heuristics** including:
+     - Font size prominence  
+     - Relative positioning  
+     - Text patterns (using regex)  
+     - Line spacing and horizontal alignment
+   - Applies normalization and de-duplication to ensure headings are **consistently ranked and distributed** throughout the document.
 
 3. **Hierarchical Classification**
-   - Classifies headings into H1, H2, H3 levels
-   - Maintains document structure
-
-### Title Extraction Strategy
-
-Multi-layered approach for robust title detection:
-
-1. **PDF Metadata**: First checks document metadata for title field
-2. **Position-Based**: Analyzes top portion of first page for large, isolated text
-3. **Content Analysis**: Evaluates text for title-like characteristics
-4. **Fallback**: Uses filename as last resort
+   - Classifies detected headings into **H1, H2, H3** levels.
+   - Maintains **document hierarchy** and logical flow.
+   - Uses relative font size trends and layout structure to infer heading levels.
 
 ### Performance Optimizations
 
-- Efficient text extraction with PyMuPDF
-- OCR with Tesseract for complex fonts
+- Fast and reliable text extraction using **PyMuPDF**, with fallback to **OCR** only when necessary.
 - Single-pass processing for large documents
-- Optimized data structures for fast lookups
-- Memory-efficient handling of large PDFs
-- Containerization for consistent environments
+- Optimized merging logic using spatial clustering and frequency-based filters.
+- Minimal memory overhead and efficient use of standard Python data structures.
+- Fully **containerized via Docker** for reproducibility and deployment.
 
 ## Models and Libraries Used
 
-- **PyMuPDF (1.23.14)**: Core PDF processing library
-- **TesseractOCR with pytesseract (0.3.10)**: OCR Library and API
-- **Python Standard Library**: json, re, time, statistics, pathlib, collections
-- **No external AI models**: Completely rule-based approach for reliability
+- **PyMuPDF (v1.23.14)** – High-performance PDF parsing.
+- **Pytesseract** – OCR fallback engine.
+- **Python Standard Library** – `json`, `re`, `collections`, `time`, `statistics`, `pathlib`, etc.
+- **No ML models used** – Fully **rule-based approach** for maximum transparency and control.
 
 ## Build and Run Instructions
 
@@ -64,7 +59,36 @@ docker build --platform linux/amd64 -t pdf-processor .
 ### Docker Run
 
 ```bash
+# For Linux
 docker run --rm -v $(pwd)/input:/app/input -v $(pwd)/output:/app/output --network none pdf-processor
+```
+
+```bash
+# For Windows
+docker run --rm -v "${PWD}/input:/app/input" -v "${PWD}/output:/app/output" --network none pdf-processor        
+```
+
+## Structure of the Code
+```
+Adobe-1A/
+├── sample_dataset/
+│   ├── outputs/         # JSON files provided as outputs.
+│   ├── pdfs/            # Input PDF files
+│   └── schema/          # Output schema definition
+│       └── output_schema.json
+├── src/
+|   ├── compute_dominant_gaps.py
+│   ├── heading_extractor.py
+|   ├── heading_merger.py
+|   ├── heading_ranker.py
+|   ├── ocr_utils.py
+|   ├── parallel_heading_merger.py
+|   ├── parallel_worker.py
+│   └── main.py
+├── Dockerfile
+├── pyproject.toml
+├── uv.lock     
+└── README.md
 ```
 
 ### Local Development
@@ -84,19 +108,19 @@ uv run poe start
 
 ## Performance Results
 
-Test PDF: `/sample_dataset/pdfs/document.pdf`
-Number of Pages: 65
-Processing Time: 9.93s
-Memory Usage: 232.86MB
+- Test PDF: `/sample_dataset/pdfs/file03.pdf`
+- Number of Pages: 14
+- Processing Time: 1.44 seconds
+- Accuracy: 85 % - 90 %
 
 ## Key Features
 
-1. Robust Detection: Handles various PDF layouts and formatting styles
-2. Fast Processing: Well under 10-second constraint for 50-page documents
-3. Hierarchical Classification: Proper H1/H2/H3 level assignment
-4. Error Handling: Graceful handling of malformed PDFs
-5. Offline Operation: No network dependencies
-6. Docker Support: Containerized for consistent environments
+   1. Robust Detection: Handles various PDF layouts and formatting styles
+   2. Fast Processing: Well under 10-second constraint for 50-page documents
+   3. Hierarchical Classification: Proper H1/H2/H3 level assignment
+   4. Error Handling: Graceful handling of malformed PDFs
+   5. Offline Operation: No network dependencies
+   6. Docker Support: Containerized for consistent environments
 
 Output Format (schema listed under `sample_dataset/schema/output_schema.json`)
 
@@ -120,15 +144,15 @@ Output Format (schema listed under `sample_dataset/schema/output_schema.json`)
 
 ## Constraints Compliance
 
-✅ Execution time: ≤ 10 seconds for 50-page PDF
-✅ Model size: N/A (rule-based approach)
-✅ Network: No internet access required
-✅ Runtime: CPU-only on AMD64 architecture
-✅ Memory: < 16GB RAM usage
+- ✅ Execution time: ≤ 10 seconds for 50-page PDF
+- ✅ Model size: N/A (rule-based approach)
+- ✅ Network: No internet access required
+- ✅ Runtime: CPU-only on AMD64 architecture
+- ✅ Memory: < 16GB RAM usage
 
 ## Future Enhancements
 
-Multi-language support for international documents
-Machine learning integration for improved accuracy
-Support for additional document formats
-Advanced layout analysis for complex documents
+- Multi-language support for international documents
+- Machine learning integration for improved accuracy
+- Support for additional document formats
+- Advanced layout analysis for complex documents
